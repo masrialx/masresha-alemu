@@ -25,10 +25,11 @@ const themeScript = `try{if(localStorage.getItem("theme")==="dark")document.docu
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={sans.variable} suppressHydrationWarning>
-      <head>
+      {/* The script sits in the body: Netlify adds a comment to <head>, which breaks hydration there. */}
+      <body>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-      </head>
-      <body>{children}</body>
+        {children}
+      </body>
     </html>
   );
 }
