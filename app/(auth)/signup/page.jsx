@@ -15,7 +15,7 @@ export default function Signup() {
   };
 
   return (
-    <div className="flex items-center justify-center min-h-screen bg-[#0a192f]">
+    <div className="flex items-center justify-center min-h-screen bg-[#0a192f] text-slate-900 [color-scheme:light]">
       <div className="bg-white p-8 rounded-lg shadow-lg w-full max-w-md">
         <h2 className="text-2xl font-bold text-center text-[#0a192f] mb-6">Sign Up</h2>
         <form onSubmit={handleSubmit}>

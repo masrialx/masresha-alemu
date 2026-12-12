@@ -1,34 +1,34 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
+// The font is stored in the project, so builds do not depend on Google Fonts.
+const sans = localFont({ src: "./fonts/geist.woff2", weight: "300 700", variable: "--font-body" });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const title = "Masresha Alemu | Full Stack & AI Engineer";
+const description =
+  "Full stack and AI engineer in Ethiopia, co-founder of Ethio Solution AI. I build SaaS platforms, AI agents and LLM automation for international teams.";
 
 export const metadata: Metadata = {
-  title: "Masresha Alemu",
-  description: "Masresha Alemu",
+  metadataBase: new URL("https://masresha-alemu.netlify.app"),
+  title,
+  description,
+  openGraph: { title, description, type: "website", url: "/", images: [{ url: "/og.jpg", width: 1200, height: 630 }] },
+  twitter: { card: "summary_large_image", title, description, images: ["/og.jpg"] },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = { width: "device-width", initialScale: 1 };
+
+// Runs before the first paint so the saved theme never flashes.
+const themeScript = `try{if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}`;
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        {children}
-      </body>
+    <html lang="en" className={sans.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
+      <body>{children}</body>
     </html>
   );
 }

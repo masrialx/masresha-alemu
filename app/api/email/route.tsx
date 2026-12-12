@@ -82,6 +82,15 @@ export async function POST(req: Request): Promise<Response> {
       html: emailHTML,
     };
 
+    // The visitor's message goes to the site owner; replying answers the visitor.
+    await transporter.sendMail({
+      from: `"Portfolio contact form" <${process.env.EMAIL_USER}>`,
+      to: process.env.EMAIL_TO || process.env.EMAIL_USER,
+      replyTo: email,
+      subject: `Portfolio: ${title.replace(/[\r\n]+/g, ' ')}`,
+      text: `From: ${email}\n\n${description}`,
+    });
+
     console.log('Sending email...');
     
     const info = await transporter.sendMail(mailOptions);

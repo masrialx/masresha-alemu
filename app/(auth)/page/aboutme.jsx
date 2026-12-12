@@ -1,122 +1,77 @@
 "use client";
 
-import { useState } from "react";
-import { FaLinkedin } from "react-icons/fa";
-import SectionHeader from "./SectionHeader";
-
-const HIGHLIGHT = "font-semibold text-rose-500";
-const LINKEDIN_URL = "https://www.linkedin.com/in/masresha-a-851241232/";
-const RESUME_PDF = "/Masresha_alemu-update-resume-ATS-I.pdf";
-const RESUME_DOWNLOAD_NAME = "Masresha_Alemu_Resume.pdf";
+import { useRef } from "react";
+import Image from "next/image";
+import { FaDownload, FaLinkedin } from "react-icons/fa";
+import { COMPANY, LINKEDIN, RESUME, RESUME_NAME } from "./links";
 
 export default function AboutMe() {
-  const [showResumeModal, setShowResumeModal] = useState(false);
-
-  const handleResumeClick = () => setShowResumeModal(true);
-  const handleCloseModal = () => setShowResumeModal(false);
-  const handleDownloadResume = () => {
-    const link = document.createElement("a");
-    link.href = RESUME_PDF;
-    link.download = RESUME_DOWNLOAD_NAME;
-    link.click();
-  };
+  const resume = useRef(null);
 
   return (
-    <>
-      <section id="about" className="section-shell bg-slate-50">
-        <div className="section-inner">
-          <SectionHeader label="About" title="Who I Am" subtitle="Full stack & AI engineer building products for global teams" />
+    <section id="about" className="section bg-surface">
+      <div className="wrap grid items-center gap-12 md:grid-cols-[18rem_minmax(0,1fr)] md:gap-16">
+        <Image
+          src="/masresha-alemu.webp"
+          alt="Portrait of Masresha Alemu"
+          width={640}
+          height={640}
+          sizes="288px"
+          className="h-60 w-60 rounded-full max-md:mx-auto border border-line sm:h-72 sm:w-72"
+        />
 
-          <div className="card-modern flex flex-col items-center gap-8 p-6 sm:p-10 lg:flex-row lg:items-start">
-            <div className="relative shrink-0">
-              <div className="absolute -inset-1 rounded-full bg-gradient-to-br from-rose-500 to-sky-500 opacity-80 blur-sm" />
-              <div
-                className="relative h-48 w-48 overflow-hidden rounded-full border-4 border-white bg-slate-200 sm:h-56 sm:w-56 bg-cover bg-center"
-                style={{ backgroundImage: "url('/masri.png')" }}
-              />
-            </div>
-
-            <div className="flex-1 text-center lg:text-left">
-              <p className="text-base leading-relaxed text-slate-700 sm:text-lg">
-                <span className={HIGHLIGHT}>Full Stack &amp; AI Engineer</span> with experience building scalable{" "}
-                <span className={HIGHLIGHT}>SaaS platforms</span>, <span className={HIGHLIGHT}>AI agents</span> (OpenClaw,
-                MCP, browser automation, UI agents), and <span className={HIGHLIGHT}>LLM-powered automation</span> for
-                international startups — from <span className={HIGHLIGHT}>AlphaMail AI</span> and{" "}
-                <span className={HIGHLIGHT}>GenAI</span> at Agents4Hire to CRM automation at{" "}
-                <span className={HIGHLIGHT}>AISyncso</span>, interview systems at{" "}
-                <span className={HIGHLIGHT}>Sapien AI</span>, and <span className={HIGHLIGHT}>Kelem Quiz</span> at NileSync.
-                Harvard HSIL Hackathon — <span className={HIGHLIGHT}>Ethiopia&apos;s #1 winner</span>, representing{" "}
-                <span className={HIGHLIGHT}>Ethiopia on the world stage</span>.
-              </p>
-
-              <a
-                href={LINKEDIN_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-5 flex items-center justify-center gap-3 rounded-xl border-2 border-[#0A66C2]/30 bg-[#0A66C2]/5 px-4 py-3 text-left transition-all hover:border-[#0A66C2] hover:bg-[#0A66C2]/10 hover:shadow-md lg:justify-start"
-              >
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[#0A66C2] text-white shadow-md">
-                  <FaLinkedin size={22} />
-                </span>
-                <span>
-                  <span className="block text-sm font-bold text-[#0A66C2]">
-                    See more on LinkedIn — full experience &amp; recommendations
-                  </span>
-                  <span className="mt-0.5 block text-xs text-slate-500">linkedin.com/in/masresha-a-851241232</span>
-                </span>
+        <div>
+          <h2 className="heading">I turn AI models into products people use</h2>
+          <div className="mt-6 max-w-[62ch] space-y-4 text-lg leading-relaxed text-soft max-md:mx-auto max-md:text-center">
+            <p>
+              I am a full stack and AI engineer working with international startups. I have shipped email automation and a
+              multi-model AI platform at Agents4Hire, CRM agents at AISyncso, an interview platform at Sapien AI and a
+              school management system at NileSync.
+            </p>
+            <p>
+              I also co-founded{" "}
+              <a href={COMPANY} target="_blank" rel="noopener noreferrer" className="link">
+                Ethio Solution AI
               </a>
+              , a remote team in Ethiopia. We build Ethio Agent, TradeMind AI and DoctorMind AI.
+            </p>
+          </div>
 
-              <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row lg:justify-start">
-                <a
-                  href={LINKEDIN_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-accent inline-flex items-center justify-center gap-2"
-                >
-                  <FaLinkedin size={18} />
-                  LinkedIn Profile
-                </a>
-                <a href="#contact" className="btn-outline">
-                  Contact
-                </a>
-                <button onClick={handleResumeClick} className="btn-outline">
-                  View Resume
-                </button>
-                <a href={RESUME_PDF} download={RESUME_DOWNLOAD_NAME} className="btn-outline">
-                  Download Resume
-                </a>
-              </div>
-            </div>
+          <div className="mt-8 flex flex-wrap gap-3 max-md:justify-center">
+            <button type="button" className="btn-solid" onClick={() => resume.current.showModal()}>
+              View resume
+            </button>
+            <a href={RESUME} download={RESUME_NAME} className="btn-line">
+              <FaDownload aria-hidden size={13} /> Download PDF
+            </a>
+            <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" className="btn-line">
+              <FaLinkedin aria-hidden size={17} /> LinkedIn
+            </a>
           </div>
         </div>
-      </section>
+      </div>
 
-      {showResumeModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-brand-navy/70 p-4 backdrop-blur-sm">
-          <div className="card-modern relative flex h-[90vh] w-full max-w-4xl flex-col p-4">
-            <div className="mb-3 flex items-center justify-between gap-3 border-b border-slate-100 pb-3">
-              <h3 className="text-lg font-semibold text-slate-900">Resume</h3>
-              <div className="flex items-center gap-2">
-                <button onClick={handleDownloadResume} className="btn-primary px-4 py-2 text-sm">
-                  Download PDF
-                </button>
-                <button
-                  onClick={handleCloseModal}
-                  className="rounded-lg bg-slate-100 px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-200"
-                >
-                  Close
-                </button>
-              </div>
+      <dialog
+        ref={resume}
+        aria-label="Resume"
+        onClick={(e) => e.target === e.currentTarget && e.currentTarget.close()}
+        className="h-[92dvh] w-[min(94vw,900px)] max-w-none rounded-xl bg-surface p-0 text-ink backdrop:bg-black/70"
+      >
+        <div className="flex h-full flex-col p-4">
+          <div className="mb-3 flex items-center justify-between gap-3">
+            <p className="text-xl font-semibold">Resume</p>
+            <div className="flex gap-2">
+              <a href={RESUME} target="_blank" rel="noopener noreferrer" className="btn-line !min-h-11 !px-4">
+                Open in new tab
+              </a>
+              <button type="button" onClick={() => resume.current.close()} className="btn-solid !min-h-11 !px-4">
+                Close
+              </button>
             </div>
-
-            <iframe
-              src={`${RESUME_PDF}#toolbar=1&navpanes=0`}
-              title="Masresha Alemu Resume"
-              className="min-h-0 flex-1 w-full rounded-lg border border-slate-200 bg-white"
-            />
           </div>
+          <iframe src={`${RESUME}#navpanes=0`} title="Masresha Alemu resume" loading="lazy" className="min-h-0 w-full flex-1 rounded-xl border border-line bg-white" />
         </div>
-      )}
-    </>
+      </dialog>
+    </section>
   );
 }

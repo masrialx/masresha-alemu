@@ -1,11 +1,10 @@
 const certificates = [
-    "Masresha_Alemu_Certificates (1)_page-0001.jpg",
-    "Masresha_Alemu_Certificates (1)_page-0002.jpg",
-    "Masresha_Alemu_Certificates (1)_page-0003.jpg",
-    "Masresha_Alemu_Certificates (1)_page-0004.jpg",
-    "Masresha_Alemu_Certificates (1)_page-0005.jpg",
-    "masresha-alemu-ml.jpeg"
-  ];
-  
-  export default certificates;
-  
+  { src: "/certificates/alx-software-engineering.webp", title: "ALX: Software Engineering" },
+  { src: "/certificates/alx-professional-foundations.webp", title: "ALX: Professional Foundations" },
+  { src: "/certificates/alx-backend.webp", title: "ALX: Back-End Web Development" },
+  { src: "/certificates/alx-ventures.webp", title: "ALX Ventures: Gig-at-a-Startup" },
+  { src: "/certificates/a2sv.webp", title: "A2SV: AI for Impact Hackathon" },
+  { src: "/certificates/kifiya-10-academy.webp", title: "Kifiya and 10 Academy: AI Mastery" },
+];
+
+export default certificates;

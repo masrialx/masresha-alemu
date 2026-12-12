@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef, useCallback } from "react";
-import { FaRobot } from "react-icons/fa";
+import { FaRobot, FaTimes } from "react-icons/fa";
 
 const GREETING =
   "Hi! I'm Masresha's assistant. Ask about his experience, skills, or contact info.";
@@ -52,7 +52,7 @@ export default function Chatbot() {
   }, []);
 
   useEffect(() => {
-    chatEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    chatEndRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }, [chatHistory, isOpen, isLoading]);
 
   const handleBotMessage = useCallback((message) => {
@@ -147,83 +147,70 @@ export default function Chatbot() {
 
   return (
     <>
-      <div
-        onClick={handleChatToggle}
-        className="fixed right-4 z-[1000] flex h-14 w-14 cursor-pointer items-center justify-center rounded-2xl bg-gradient-to-br from-rose-500 to-sky-500 text-white shadow-glow transition-all duration-300 hover:scale-105"
-        style={{
-          bottom: isOpen ? "420px" : "1.25rem",
-        }}
-        aria-label="Open chat assistant"
-        role="button"
-        tabIndex={0}
-        onKeyDown={(e) => e.key === "Enter" && handleChatToggle()}
-      >
-        {newMessage && !isOpen && (
-          <span className="absolute -right-0.5 -top-0.5 h-3 w-3 rounded-full bg-white ring-2 ring-rose-500" />
-        )}
-        <FaRobot size={28} />
-      </div>
+      {!isOpen && (
+        <button
+          type="button"
+          onClick={handleChatToggle}
+          className="btn-solid fixed bottom-4 right-4 z-30 !px-5 shadow-lg shadow-black/25 ring-1 ring-white/25 max-sm:!h-14 max-sm:!w-14 max-sm:!px-0"
+          aria-label="Ask my assistant"
+        >
+          <FaRobot aria-hidden size={22} />
+          <span className="max-sm:hidden">Ask my assistant</span>
+          {newMessage && <span aria-hidden className="absolute right-1 top-0 h-3.5 w-3.5 rounded-full border-2 border-ground bg-accent" />}
+        </button>
+      )}
 
       {isOpen && (
-        <div className="fixed bottom-0 right-0 z-50 w-full max-w-sm overflow-hidden rounded-t-2xl border border-slate-200 bg-white shadow-2xl sm:bottom-4 sm:right-4 sm:rounded-2xl">
-          <div className="flex items-center justify-between bg-brand-navy px-4 py-3 text-white">
-            <span className="text-sm font-semibold">Masresha&apos;s Assistant</span>
-            <button
-              type="button"
-              onClick={clearChat}
-              className="text-xs text-sky-300 hover:text-white"
-              title="Clear chat and start new session"
-            >
-              Clear
-            </button>
-          </div>
-          <div className="flex h-[400px] flex-col">
-            <div className="flex-1 space-y-2 overflow-y-auto p-3 text-sm">
-              {chatHistory.map((chat, index) => (
-                <div
-                  key={index}
-                  className={`flex ${chat.sender === "user" ? "justify-end" : "justify-start"}`}
-                >
-                  <div
-                    className={`max-w-[85%] break-words whitespace-pre-line rounded-2xl px-3 py-2.5 text-sm leading-relaxed ${
-                      chat.sender === "user"
-                        ? "bg-brand-navy text-white"
-                        : "bg-slate-100 text-slate-800"
-                    }`}
-                  >
-                    {chat.sender === "bot" ? formatDisplayMessage(chat.message) : chat.message}
-                  </div>
-                </div>
-              ))}
-              {isLoading && (
-                <div className="flex justify-start">
-                  <div className="rounded-2xl bg-slate-100 px-3 py-2.5 text-sm text-slate-500">Typing...</div>
-                </div>
-              )}
-              <div ref={chatEndRef} />
-            </div>
-
-            <div className="flex items-center gap-2 border-t border-slate-100 p-3">
-              <input
-                type="text"
-                value={userMessage}
-                onChange={(e) => setUserMessage(e.target.value)}
-                onKeyDown={handleKeyPress}
-                placeholder="Ask about experience, skills..."
-                maxLength={400}
-                disabled={isLoading}
-                autoComplete="off"
-                className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm focus:border-sky-400 focus:outline-none focus:ring-2 focus:ring-sky-400/20 disabled:opacity-60"
-              />
-              <button
-                type="button"
-                onClick={handleSendMessage}
-                disabled={isLoading || !userMessage.trim()}
-                className="min-w-[52px] rounded-xl bg-rose-500 px-3 py-2 text-sm font-medium text-white transition-colors hover:bg-rose-600 disabled:cursor-not-allowed disabled:opacity-50"
-              >
-                {isLoading ? "..." : "Send"}
+        <div
+          role="dialog"
+          aria-label="Masresha's assistant"
+          onKeyDown={(e) => e.key === "Escape" && setIsOpen(false)}
+          className="fixed inset-x-2 bottom-2 z-50 flex h-[min(560px,calc(100dvh-1rem))] flex-col overflow-hidden rounded-xl border border-line bg-surface shadow-2xl sm:left-auto sm:right-4 sm:bottom-4 sm:w-[390px]"
+        >
+          <div className="flex items-center justify-between bg-[#14171b] py-2 pl-5 pr-2 text-[#eef0f3]">
+            <span className="text-lg font-semibold">Masresha&apos;s assistant</span>
+            <div className="flex items-center">
+              <button type="button" onClick={clearChat} className="h-11 rounded-full px-3 text-sm font-medium hover:bg-white/10">
+                Clear
+              </button>
+              <button type="button" onClick={handleChatToggle} aria-label="Close chat" className="flex h-11 w-11 items-center justify-center rounded-full hover:bg-white/10">
+                <FaTimes aria-hidden size={17} />
               </button>
             </div>
+          </div>
+
+          <div role="log" className="flex-1 space-y-2.5 overflow-y-auto overscroll-contain p-4">
+            {chatHistory.map((chat, index) => (
+              <div key={index} className={`flex ${chat.sender === "user" ? "justify-end" : "justify-start"}`}>
+                <div
+                  className={`max-w-[85%] whitespace-pre-line break-words rounded-lg px-4 py-2.5 text-[15px] leading-relaxed ${
+                    chat.sender === "user" ? "bg-btn text-btntext" : "bg-ground text-ink"
+                  }`}
+                >
+                  {chat.sender === "bot" ? formatDisplayMessage(chat.message) : chat.message}
+                </div>
+              </div>
+            ))}
+            {isLoading && <p className="w-fit rounded-lg bg-ground px-4 py-2.5 text-[15px] text-soft">Typing…</p>}
+            <div ref={chatEndRef} />
+          </div>
+
+          <div className="flex items-center gap-2 border-t border-line p-3">
+            <input
+              type="text"
+              value={userMessage}
+              onChange={(e) => setUserMessage(e.target.value)}
+              onKeyDown={handleKeyPress}
+              placeholder="Ask about experience or skills"
+              aria-label="Your question"
+              maxLength={400}
+              autoFocus
+              autoComplete="off"
+              className="field min-w-0 !py-2.5"
+            />
+            <button type="button" onClick={handleSendMessage} disabled={isLoading || !userMessage.trim()} className="btn-solid !min-h-11 !px-5 disabled:opacity-50">
+              Send
+            </button>
           </div>
         </div>
       )}

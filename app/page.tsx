@@ -1,35 +1,35 @@
-import Header from "./(auth)/page/header";
-import Aboutme from "./(auth)/page/aboutme";
-import Slide from "./(auth)/page/slide";
-import Skill from "./(auth)/page/skill";
-import Contact from "./(auth)/page/contact";
-import Connection from "./(auth)/page/connection";
+import Nav from "./(auth)/page/nav";
+import Hero from "./(auth)/page/hero";
+import AboutMe from "./(auth)/page/aboutme";
+import Products from "./(auth)/page/products";
+import Experience from "./(auth)/page/experience";
+import Projects from "./(auth)/page/projects";
+import Skills from "./(auth)/page/skill";
+import Education from "./(auth)/page/education";
+import Certificates from "./(auth)/page/edu";
+import Recommendations from "./(auth)/page/recommendations";
+import Contact from "./(auth)/page/connection";
 import Footer from "./(auth)/page/footer";
 import Chatbot from "./(auth)/page/chatbot";
-import Project from "./(auth)/page/projects";
-import Education from "./(auth)/page/education";
-import Edu from "./(auth)/page/edu";
-import Recommendations from "./(auth)/page/recommendations";
 
-const Pages = () => {
+export default function Page() {
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 antialiased">
-      <Header />
+    <>
+      <Nav />
       <main>
-        <Aboutme />
-        <Slide />
-        <Skill />
-        <Contact />
-        <Project />
+        <Hero />
+        <AboutMe />
+        <Products />
+        <Experience />
+        <Projects />
+        <Skills />
         <Education />
-        <Edu />
+        <Certificates />
         <Recommendations />
-        <Connection />
+        <Contact />
       </main>
       <Footer />
       <Chatbot />
-    </div>
+    </>
   );
-};
-
-export default Pages;
+}

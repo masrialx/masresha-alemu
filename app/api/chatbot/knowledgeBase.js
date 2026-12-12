@@ -44,6 +44,17 @@ export const knowledgeBase = {
   },
   workExperience: [
     {
+      role: "Co-founder",
+      company: "Ethio Solution AI",
+      location: "Remote, Ethiopia",
+      period: "Present",
+      website: "https://ethiosolutionai.com",
+      highlights: [
+        "Remote team in Ethiopia building AI products and custom AI systems.",
+        "Products in beta: Ethio Agent, TradeMind AI, DoctorMind AI, Ethio Pharmacy.",
+      ],
+    },
+    {
       role: "AI Engineer & Backend Developer",
       company: "Agents4Hire",
       location: "Remote, USA",
@@ -110,13 +121,16 @@ export const knowledgeBase = {
   ],
   achievements: [
     {
-      event: "Harvard Health Innovation Hackathon (HSIL) 2026",
-      awards: ["Ethiopia Hub #1 Winner", "Represented Ethiopia globally"],
+      event: "Harvard HSIL Hackathon and Venture Building Program 2026 (Harvard T.H. Chan School of Public Health)",
+      awards: ["1st place in Ethiopia", "Top 100 in Bootcamp I", "Global Top 50"],
       description:
-        "AI health system for early disease prevention and virus detection. Ethiopia's #1 winner at Harvard HSIL, representing Ethiopia on the world stage.",
+        "Team Empowered Care, with teammates Biruk Bekele and Daniel Gizaw Mamo. AI health system for early disease prevention and virus detection. Selected from 14,700+ applications across 58 hubs in 41 countries.",
     },
   ],
   projects: [
+    "TradeMind AI (Ethio Solution AI, https://ethiosolutionai.com/products/trademind-ai): multi-agent AI trading desk with a validator before every setup and hard risk limits. In beta, invited testers only. Backtest 12 Jan to 7 Dec 2026, seven markets: 2,750 trades, 54.6% win rate, profit factor 1.46, 11 of 12 months in profit. Live gold, 28 Sep to 11 Dec 2026: 177 trades, 55.4% win rate. When giving results, say that live results across all markets are lower so far and past results do not predict future results. Trading carries a high risk of loss; not investment advice; never give trade ideas.",
+    "Ethio Agent (Ethio Solution AI, https://ethiosolutionai.com/products/ethio-agent): AI agent that does office work from a chat message in English or Amharic: invoices to Excel, spreadsheet repair, bank statement matching, document summaries, email drafts. In beta on Telegram with real users. Website chat, PC app, WhatsApp, voice calls and meeting reports are in development. AI can make mistakes, so results should be checked.",
+    "DoctorMind AI (Ethio Solution AI, https://ethiosolutionai.com/products/doctormind-ai): AI care coordinator for patients and families with 30+ agents, 46 care paths, medicine tools and escalating reminders. In beta with real users. Not a doctor, does not diagnose, not medical advice.",
     "AlphaMail AI",
     "GenAI",
     "AISyncso CRM",

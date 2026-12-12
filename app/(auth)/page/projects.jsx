@@ -1,117 +1,57 @@
 "use client";
 
-import React, { useState } from "react";
-import { FaGithub, FaExternalLinkAlt } from "react-icons/fa";
-import Pagination from "./pagination";
+import { useState } from "react";
+import { FaExternalLinkAlt, FaGithub } from "react-icons/fa";
 import projectsData from "./ProjectData";
-import SectionHeader from "./SectionHeader";
+import { GITHUB } from "./links";
 
-function Projects() {
-  const [currentPage, setCurrentPage] = useState(1);
-  const projectsPerPage = 4;
+const projects = projectsData.find((g) => g.projectType === "Selected Projects").projects;
+const FIRST = 6;
 
-  const indexOfLastProject = currentPage * projectsPerPage;
-  const indexOfFirstProject = indexOfLastProject - projectsPerPage;
-  const flattenedProjects = projectsData.flatMap((item) => item.projects);
-  const currentProjects = flattenedProjects.slice(indexOfFirstProject, indexOfLastProject);
-
-  const handlePageChange = (pageNumber) => {
-    setCurrentPage(pageNumber);
-    document.getElementById("projects")?.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
+export default function Projects() {
+  const [all, setAll] = useState(false);
+  const shown = all ? projects : projects.slice(0, FIRST);
 
   return (
-    <section className="section-shell bg-white">
-      <div className="section-inner">
-        <div id="projects">
-          <SectionHeader
-            label="Work"
-            title="Experience & Projects"
-            subtitle="Production roles with international teams and selected technical projects"
-          />
-        </div>
+    <section id="projects" className="section bg-surface">
+      <div className="wrap">
+        <h2 className="heading">Selected projects</h2>
+        <p className="lead">Client applications, machine learning models and security tools, most with public source code.</p>
 
-        <div className="space-y-6">
-          {currentProjects.map((projItem, index) => (
-            <article
-              key={`${projItem.projectName}-${index}`}
-              className="card-modern overflow-hidden lg:flex lg:items-stretch"
-            >
-              <div className="lg:w-2/5 bg-slate-100 p-4 flex items-center justify-center">
-                <img
-                  src={projItem.btns.img}
-                  className="max-h-48 w-full object-contain rounded-lg"
-                  alt={projItem.projectName}
-                />
-              </div>
-
-              <div className="flex flex-1 flex-col p-5 sm:p-6 lg:p-7">
-                <h3 className="text-xl font-bold text-slate-900 sm:text-2xl">{projItem.projectName}</h3>
-                <p className="mt-2 text-sm text-slate-600 leading-relaxed">{projItem.aboutProject}</p>
-
-                <div className="mt-3 flex flex-wrap gap-2 text-xs text-slate-500">
-                  <span className="rounded-full bg-slate-100 px-3 py-1">{projItem.time}</span>
-                  <span className="rounded-full bg-slate-100 px-3 py-1">{projItem.location}</span>
-                  <span className="rounded-full bg-rose-50 px-3 py-1 text-rose-600">{projItem.type}</span>
-                </div>
-
-                <div className="mt-5 flex flex-wrap gap-2">
-                  {projItem.btns.live && (
-                    <a
-                      href={projItem.btns.live}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn-primary gap-2 px-4 py-2 text-xs sm:text-sm"
-                    >
-                      <FaExternalLinkAlt size={12} /> View Live
+        <ul className="mt-12 grid gap-px overflow-hidden rounded-xl border border-line bg-line md:grid-cols-2">
+          {shown.map((p) => {
+            const source = p.btns.github || p.sourceCode;
+            return (
+              <li key={p.projectName} className="flex flex-col bg-surface p-6 sm:p-8">
+                <h3 className="text-xl font-semibold leading-snug tracking-tight">{p.projectName}</h3>
+                <p className="mt-3 flex-1 leading-relaxed text-soft">{p.aboutProject}</p>
+                <div className="mt-5 flex min-h-11 flex-wrap items-center gap-x-6 text-[15px]">
+                  <span className="tabular-nums text-soft">{p.time}</span>
+                  {p.btns.live && (
+                    <a href={p.btns.live} target="_blank" rel="noopener noreferrer" aria-label={`${p.projectName}: view live`} className="inline-flex min-h-11 items-center gap-2 font-medium text-accent-text hover:underline">
+                      <FaExternalLinkAlt aria-hidden size={12} /> Live
                     </a>
                   )}
-                  {projItem.btns.github && (
-                    <a
-                      href={projItem.btns.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn-outline gap-2 px-4 py-2 text-xs sm:text-sm"
-                    >
-                      <FaGithub size={14} /> Source
-                    </a>
-                  )}
-                  {projItem.btns.documentation && (
-                    <a
-                      href={projItem.btns.documentation}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn-outline px-4 py-2 text-xs sm:text-sm"
-                    >
-                      Docs
+                  {source && (
+                    <a href={source} target="_blank" rel="noopener noreferrer" aria-label={`${p.projectName}: source code`} className="inline-flex min-h-11 items-center gap-2 font-medium text-accent-text hover:underline">
+                      <FaGithub aria-hidden size={16} /> Source
                     </a>
                   )}
                 </div>
-              </div>
-            </article>
-          ))}
-        </div>
+              </li>
+            );
+          })}
+        </ul>
 
-        <Pagination
-          currentPage={currentPage}
-          totalPages={Math.ceil(flattenedProjects.length / projectsPerPage)}
-          onPageChange={handlePageChange}
-        />
-
-        <div className="mt-8 text-center">
-          <a
-            href="https://github.com/masrialx"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-sm font-medium text-slate-600 transition-colors hover:text-brand-navy"
-          >
-            <FaGithub size={20} />
-            More projects on GitHub
+        <div className="mt-10 flex flex-wrap gap-3 max-md:justify-center">
+          <button type="button" className="btn-solid" aria-expanded={all} onClick={() => setAll(!all)}>
+            {all ? "Show fewer projects" : `Show all ${projects.length} projects`}
+          </button>
+          <a href={GITHUB} target="_blank" rel="noopener noreferrer" className="btn-line">
+            <FaGithub aria-hidden size={17} /> More on GitHub
           </a>
         </div>
       </div>
     </section>
   );
 }
-
-export default Projects;

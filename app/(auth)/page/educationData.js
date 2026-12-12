@@ -1,33 +1,33 @@
 const educationData = [
     {
-        date: "2021 - 2026",
-        title: "Unity University — B.Sc. Computer Science",
+        date: "2021 to 2026",
+        title: "BSc in Computer Science, Unity University",
         link: "https://uu.edu.et/",
-        about: "Bachelor of Science in Computer Science. Built a strong foundation in software engineering, algorithms, and full-stack development while applying coursework to real-world AI and web projects."
+        about: "Software engineering, algorithms and full-stack development, applied to AI and web projects during the degree."
     },
     {
         date: "2023",
-        title: "ALX Africa - Software Engineering Certificate (Full Stack Development)",
+        title: "Software Engineering, ALX Africa",
         link: "https://www.alxafrica.com/",
-        about: "Completed an intensive software engineering program, specializing in full-stack development. Gained hands-on experience in building scalable applications and collaborating on real-world projects."
+        about: "An intensive programme specialising in full-stack development, with hands-on work on real projects."
     },
     {
         date: "2024",
-        title: "ALX Africa - Back-End Advanced Certificate",
+        title: "Advanced Back-End Development, ALX Africa",
         link: "https://www.alxafrica.com/",
-        about: "Focused on advanced backend development concepts, including API design, database management, and cloud deployment. Strengthened my expertise in Django, Flask, and Node.js."
+        about: "API design, database management and cloud deployment, with Django, Flask and Node.js."
     },
     {
         date: "2024",
-        title: "A2SV Hackathon - AI Power Project Certificate",
+        title: "AI for Impact Hackathon, A2SV",
         link: "https://www.a2sv.org/",
-        about: "Participated in the A2SV Hackathon, working on an AI-powered project. This experience enhanced my ability to develop machine learning models and collaborate in high-pressure environments."
+        about: "Built an AI-powered project with a team under competition pressure."
     },
     {
         date: "2025",
-        title: "10 Academy - Advanced Machine Learning Certificate",
+        title: "Advanced Machine Learning, 10 Academy",
         link: "https://10academy.org/",
-        about: "Successfully completed the Advanced Machine Learning Certification with 10Academy. Gained in-depth knowledge in AI, neural networks, and practical data science applications."
+        about: "Neural networks, applied AI and practical data science."
     }
     
 ];

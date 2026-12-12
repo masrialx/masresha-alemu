@@ -3,9 +3,24 @@ const updatedProjectsData = [
     projectType: "Professional Experience",
     projects: [
       {
+        projectName: "Co-founder — Ethio Solution AI",
+        aboutProject:
+          "Co-founded a remote team in Ethiopia that builds AI products and custom AI systems for organisations. Three of our products in beta are Ethio Agent, TradeMind AI and DoctorMind AI.",
+        sourceCode: "",
+        btns: {
+          live: "https://ethiosolutionai.com",
+          github: "",
+          documentation: "",
+          img: "/ethio-solution-ai.svg",
+        },
+        time: "Present",
+        location: "Remote, Ethiopia",
+        type: "Co-founder",
+      },
+      {
         projectName: "AI Engineer & Backend Developer — Agents4Hire",
         aboutProject:
-          "Developed scalable AI-powered backend systems, intelligent automation workflows, and LLM-integrated applications for startup clients. Built secure APIs, AI agents, workflow orchestration, and production automation pipelines. Key projects: AlphaMail AI (AI email automation with intelligent agents, queue processing, workflow orchestration) and GenAI (multi-model platform for text, code, image, music, and video with document workflow integrations).",
+          "Built AI backends, agents and automation pipelines for production use. Worked on AlphaMail AI, which automates business email with intelligent agents and queue processing, and on GenAI, a multi-model platform for text, code, image, music and video.",
         sourceCode: "",
         btns: {
           live: "https://alphamail.ai",
@@ -20,7 +35,7 @@ const updatedProjectsData = [
       {
         projectName: "Full Stack & AI/ML Developer — AISyncso CRM SaaS",
         aboutProject:
-          "Developed an AI-powered CRM SaaS platform with automation and intelligent customer interaction systems. Built AI voice agents, WhatsApp agents, and website chat agents. Enabled chat, voice, scheduling, ordering, and support automation. Implemented embeddable chatbots with API authentication, HubSpot and Odoo integrations, and customer data workflows.",
+          "Developed an AI-powered CRM with voice, WhatsApp and website chat agents that handle customer conversations, scheduling, orders and support. Built embeddable chatbots with API authentication and integrated HubSpot and Odoo.",
         sourceCode: "",
         btns: {
           live: "http://aisyncso.com",
@@ -35,7 +50,7 @@ const updatedProjectsData = [
       {
         projectName: "Full Stack & AI/ML Developer — Sapien AI",
         aboutProject:
-          "Contributed to an AI-powered interview platform supporting video, voice, and chat-based interviews. Built AI-driven candidate evaluation with automated scoring and feedback generation. Worked on ML model integration, frontend development, and interview workflow automation.",
+          "Contributed to an AI interview platform for video, voice and chat interviews. Built automated candidate scoring and feedback, integrated machine learning models and developed the front end.",
         sourceCode: "",
         btns: {
           live: "https://sapienstech.net",
@@ -50,7 +65,7 @@ const updatedProjectsData = [
       {
         projectName: "Full Stack Developer — NileSync",
         aboutProject:
-          "Developed scalable education and enterprise web systems. Contributed to Kelem Quiz, a school management system for student tracking, parents, exams, grading, and academic reporting. Built full-stack features for academic management and reporting in distributed agile teams.",
+          "Built full-stack features for Kelem Quiz, a school management system that covers students, parents, exams, grading and academic reports, with a distributed agile team.",
         sourceCode: "",
         btns: {
           live: "https://www.nilesync.com",
@@ -65,7 +80,7 @@ const updatedProjectsData = [
       {
         projectName: "AI Model Trainer & Code Evaluation — Revelo",
         aboutProject:
-          "Worked on AI model training and evaluation focused on code understanding and response quality. Performed code refactoring, bug fixing, and AI-generated code review. Evaluated structured outputs, function calling, and model performance to improve developer-focused AI systems.",
+          "Evaluate and improve AI models that write code. The work covers code review, refactoring, bug fixing, structured outputs and function calling.",
         sourceCode: "",
         btns: {
           live: "http://www.revelo.com",
@@ -80,7 +95,7 @@ const updatedProjectsData = [
       {
         projectName: "AI Data Specialist — Meta AI (via RWS)",
         aboutProject:
-          "Machine learning data annotation for Amharic OCR. Annotated and validated OCR-extracted Amharic text to enhance ML model accuracy. Performed linguistic corrections and quality checks on 1,500+ tasks. Utilized SRT HALO for annotation workflows and security compliance.",
+          "Annotated and validated Amharic text for optical character recognition. Completed linguistic corrections and quality checks on more than 1,500 tasks, following the project's security standards.",
         sourceCode: "",
         btns: {
           live: "https://www.rws.com",
@@ -95,7 +110,7 @@ const updatedProjectsData = [
       {
         projectName: "Harvard Health Innovation Hackathon (HSIL) — Ethiopia #1 Winner",
         aboutProject:
-          "Built an AI-powered health system for early disease prevention and virus detection. Won the Ethiopia Hub as the #1 team, represented Ethiopia on the world stage at Harvard HSIL, and competed globally among 3,000+ ideas.",
+          "Our team, Empowered Care, built an AI health system for early disease prevention and virus detection. We won first place in Ethiopia, reached the Top 100 in Bootcamp I, and earned a place in the Global Top 50 of the Harvard T.H. Chan School of Public Health Venture Building Program 2026.",
         sourceCode: "",
         btns: {
           live: "https://hsph.harvard.edu/research/health-systems-innovation-lab/work/hsil-hackathon-2026-building-high-value-health-systems-leveraging-ai/",
@@ -113,30 +128,28 @@ const updatedProjectsData = [
     projectType: "Selected Projects",
     projects: [
       {
-        projectName: "Delivery Mobile App — Wingy Organization",
+        projectName: "Wingy: delivery mobile app",
         aboutProject:
-          "A logistics and delivery mobile application with real-time tracking, automated dispatch, secure payments, and customer notifications. Built with React Native for a Morocco-based startup.",
+          "A React Native delivery app for a startup in Morocco, with real-time tracking, automated dispatch, secure payments and customer notifications.",
         sourceCode: "https://github.com/masrialx/morroco-delivery",
         btns: {
           live: "https://www.wingy.ma/",
           github: "https://github.com/masrialx/morroco-delivery",
           documentation: "",
-          img: "/wg.png",
         },
         time: "2023",
         location: "Morocco",
         type: "Remote",
       },
       {
-        projectName: "DOWA SHAWO Coffee Export Organization Automation",
+        projectName: "Dowa Shawo: export outreach automation",
         aboutProject:
-          "An email outreach and automation project focused on managing server-side operations for DOWASHAWO Coffee Export Organization. The project enhanced communication efficiency and automated client outreach processes for the coffee export business in Ethiopia.",
+          "Server-side email automation for a coffee exporter in Ethiopia. It automates client outreach and makes communication more efficient.",
         sourceCode: "",
         btns: {
           live: "",
           github: "",
           documentation: "",
-          img: "/coffees.jpeg",
         },
         time: "2022",
         location: "Ethiopia (German Headquarters)",
@@ -145,178 +158,166 @@ const updatedProjectsData = [
       {
         projectName: "AI-Powered Vulnerability Scanner",
         aboutProject:
-          "An AI-driven vulnerability scanner using Nmap for network analysis, Proxychain for IP hiding, and AI-powered analysis and recommendations for enhanced security. The project features a Next.js front-end and Flask backend.",
+          "A network security scanner that combines Nmap results with AI analysis and recommended fixes. Next.js front end, Flask back end.",
         sourceCode: "https://github.com/masrialx/AI-Powered-Vulnerability-Scanner",
         btns: {
           live: "",
           github: "https://github.com/masrialx/AI-Powered-Vulnerability-Scanner",
           documentation: "",
-          img: "/ai-vr.jpg",
         },
         time: "2025",
         location: "Ethiopia",
         type: "Remote",
       },
       {
-        projectName: "AI-Power Amharic Sign Language Translation",
+        projectName: "Amharic Sign Language translation",
         aboutProject:
-          "A mobile application that translates Amharic Sign Language into text using AI and computer vision. This project aims to bridge communication gaps for the deaf and hard-of-hearing community.",
+          "A mobile app that uses computer vision to translate Amharic Sign Language into text, to make communication easier for deaf and hard-of-hearing people.",
         sourceCode: "https://github.com/masrialx/Amharic-Sign-Language-Translation",
         btns: {
           live: "",
           github: "https://github.com/Black-Hole-2024/back-end",
           documentation: "",
-          img: "sign langage.jpeg",
         },
         time: "2024",
         location: "Ethiopia",
         type: "Remote",
       },
       {
-        projectName: "Shoes E-Commerce Platform for Kangaro Shoes Org",
+        projectName: "Kangaro Shoes: online store",
         aboutProject:
-          "An e-commerce platform developed for Kangaro Shoes Org, enabling users to browse, purchase, and review products. The system includes an intuitive UI, secure payment integration, and order tracking. This project is still in processing.",
+          "An online shoe store with product browsing, reviews, secure payment and order tracking. In development.",
         sourceCode: "https://github.com/masrialx/kangaro-shoes",
         btns: {
           live: "",
           github: "",
           documentation: "",
-          img: "/shoes.jpeg",
         },
         time: "2023",
         location: "Remote",
         type: "Remote",
       },
       {
-        projectName: "University Placement Management Project (Full Stack)",
+        projectName: "University placement management",
         aboutProject:
-          "A full-stack application designed to manage student placements at universities. Features include student registration, placement management, company profile creation, and real-time notifications about placement opportunities.",
+          "A full-stack system for managing student placements, with student registration, company profiles and real-time notifications about new opportunities.",
         sourceCode: "https://github.com/masrialx/university-placement-management",
         btns: {
           live: "",
           github: "https://github.com/masrialx/university-placement-management",
           documentation: "",
-          img: "./placment.jpeg",
         },
         time: "2024",
         location: "Ethiopia",
         type: "Remote",
       },
       {
-        projectName: "AI Chatbot (Full Chatbot)",
+        projectName: "AI support chatbot",
         aboutProject:
-          "A fully integrated AI chatbot capable of handling customer support, automating responses, and engaging in human-like conversations using natural language processing.",
+          "A customer support chatbot that understands natural language, answers common questions and keeps a conversation going.",
         sourceCode: "https://github.com/masrialx/AI-Chatbot",
         btns: {
           live: "",
           github: "https://github.com/masrialx/chatbot-ai",
           documentation: "",
-          img: "crd.png",
         },
         time: "2024",
         location: "",
         type: "Remote",
       },
       {
-        projectName: "Ethiopian Telegram Entity Recognition",
+        projectName: "Ethiopian Telegram entity recognition",
         aboutProject:
-          "A machine learning model for recognizing named entities from Ethiopian Telegram messages. This project enhances text processing for Amharic and other Ethiopian languages.",
+          "A named entity recognition model for Ethiopian Telegram messages. It improves text processing for Amharic and other Ethiopian languages.",
         sourceCode: "https://github.com/masrialx/Ethiopian-Telegram-Entity-Recognition",
         btns: {
           live: "",
           github: "https://github.com/masrialx/Ethiopian-Telegram-Entity-Recognition",
           documentation: "",
-          img: "entety.jpeg",
         },
         time: "2025",
         location: "",
         type: "Remote",
       },
       {
-        projectName: "Solar Radiation Analysis",
+        projectName: "Solar radiation analysis",
         aboutProject:
-          "A project that scrapes data from Telegram and analyzes solar radiation levels using advanced machine learning algorithms.",
+          "A data analysis project that studies solar radiation levels with machine learning.",
         sourceCode: "https://github.com/masrialx/solar-radiation-analysis",
         btns: {
           live: "",
           github: "https://github.com/masrialx/solar-radiation-analysis",
           documentation: "",
-          img: "solar.jpeg",
         },
         time: "2023",
         location: "",
         type: "Remote",
       },
       {
-        projectName: "Credit Scoring Model",
+        projectName: "Credit scoring model",
         aboutProject:
-          "A predictive model that evaluates an individual’s creditworthiness based on financial data, using AI and statistical analysis techniques.",
+          "A predictive model that estimates creditworthiness from financial data, using machine learning and statistical analysis.",
         sourceCode: "https://github.com/masrialx/Credit-Scoring-Model",
         btns: {
           live: "",
           github: "https://github.com/masrialx/Credit-Scoring-Model",
           documentation: "",
-          img: "in.png",
         },
         time: "2024",
         location: "",
         type: "Remote",
       },
       {
-        projectName: "Rossmann Sales Forecasting ML/DL Approach",
+        projectName: "Rossmann sales forecasting",
         aboutProject:
-          "A machine learning and deep learning-based approach to forecasting sales for Rossmann stores, enabling better inventory management and demand prediction.",
+          "Sales forecasts for Rossmann stores, built with machine learning and deep learning to support demand planning and stock control.",
         sourceCode: "https://github.com/masrialx/stock-market-prediction",
         btns: {
           live: "",
           github: "https://github.com/masrialx/Rossmann-Sales-Forecasting-ML-DL-Approach",
           documentation: "",
-          img: "rs.jpeg",
         },
         time: "2023",
         location: "",
         type: "Remote",
       },
       {
-        projectName: "Insurance Risk Prediction",
+        projectName: "Insurance risk prediction",
         aboutProject:
-          "An AI-driven tool designed to predict insurance risks based on historical data, helping insurance companies make informed decisions on policy pricing and risk assessment.",
+          "A model that predicts insurance risk from historical data, to support decisions on pricing and policies.",
         sourceCode: "https://github.com/masrialx/profit-prediction",
         btns: {
           live: "",
           github: "https://github.com/masrialx/InsuranceRiskPrediction",
           documentation: "",
-          img: "/p1.png",
         },
         time: "2024",
         location: "",
         type: "Remote",
       },
       {
-        projectName: "AI-Powered SQL Injector Identifier",
+        projectName: "SQL injection detector",
         aboutProject:
-          "An AI-driven tool designed to detect and identify SQL injection attempts in real-time. Utilizes a custom-trained machine learning model to analyze query patterns and leverages an API for seamless integration into existing systems.",
+          "A machine learning model that detects SQL injection attempts in real time by analysing query patterns, with an API for existing systems.",
         sourceCode: "https://github.com/masrialx/AI-Powered-SQL-Injector-Identifier",
         btns: {
           live: "",
           github: "https://github.com/masrialx/AI-Powered-SQL-Injector-Identifier",
           documentation: "",
-          img: "/p1.png",
         },
         time: "2025",
         location: "",
         type: "Remote",
       },
       {
-        projectName: "DDoS Attack Prevention",
+        projectName: "DDoS attack prevention",
         aboutProject:
-          "A machine learning-based solution for preventing Distributed Denial of Service (DDoS) attacks. Features a custom-trained model to detect anomalous traffic patterns and an AI-powered API for real-time mitigation and system protection.",
+          "A machine learning model that spots abnormal traffic patterns and an API that helps block denial-of-service attacks in real time.",
         sourceCode: "https://github.com/masrialx/DDoS-Attack-Prevention",
         btns: {
           live: "",
           github: "https://github.com/masrialx/DDoS-Attack-Prevention",
           documentation: "",
-          img: "/ddos-prevention.jpeg",
         },
         time: "2025",
         location: "Remote",

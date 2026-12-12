@@ -15,7 +15,7 @@ const Login = () => {
   };
 
   return (
-    <div className="flex items-center justify-center min-h-screen bg-[#0a192f]">
+    <div className="flex items-center justify-center min-h-screen bg-[#0a192f] text-slate-900 [color-scheme:light]">
       <form
         onSubmit={handleSubmit}
         className="bg-white p-8 rounded-lg shadow-lg w-full max-w-md"

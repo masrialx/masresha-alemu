@@ -1,84 +1,74 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useRef, useState } from "react";
+import Image from "next/image";
+import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
 import certificates from "./eduData";
-import SectionHeader from "./SectionHeader";
 
-export default function Edu() {
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const intervalRef = useRef(null);
-  const touchStartX = useRef(null);
+const N = certificates.length;
 
-  useEffect(() => {
-    intervalRef.current = setInterval(() => {
-      setCurrentIndex((prev) => (prev + 1) % certificates.length);
-    }, 7000);
-    return () => clearInterval(intervalRef.current);
-  }, [currentIndex]);
-
-  const nextSlide = () => setCurrentIndex((prev) => (prev + 1) % certificates.length);
-  const prevSlide = () =>
-    setCurrentIndex((prev) => (prev === 0 ? certificates.length - 1 : prev - 1));
-
-  const handleTouchStart = (e) => {
-    touchStartX.current = e.touches[0].clientX;
+/** Where a card stands in the fan, from its distance to the front card. */
+function pose(offset) {
+  const far = Math.abs(offset);
+  const side = Math.sign(offset);
+  return {
+    transform: `translateX(calc(-50% + ${side * (far ? 30 + far * 13 : 0)}%)) translateZ(${-far * 170}px) rotateY(${side * -38 * Math.min(far, 1)}deg)`,
+    zIndex: 10 - far,
+    opacity: far > 2 ? 0 : 1,
+    pointerEvents: far > 2 ? "none" : "auto",
   };
-  const handleTouchEnd = (e) => {
-    const touchEndX = e.changedTouches[0].clientX;
-    if (touchStartX.current - touchEndX > 50) nextSlide();
-    else if (touchEndX - touchStartX.current > 50) prevSlide();
-  };
+}
+
+export default function Certificates() {
+  const [current, setCurrent] = useState(0);
+  const startX = useRef(null);
+  const go = (step) => setCurrent((c) => (c + step + N) % N);
 
   return (
-    <section id="certificates" className="section-shell bg-white">
-      <div className="section-inner max-w-3xl">
-        <SectionHeader
-          label="Credentials"
-          title="Certifications"
-          subtitle="Professional training and certifications"
-        />
+    <section id="certificates" className="section overflow-hidden">
+      <div className="wrap">
+        <h2 className="heading">Certificates</h2>
 
         <div
-          className="relative"
-          onTouchStart={handleTouchStart}
-          onTouchEnd={handleTouchEnd}
+          className="fan relative mt-10 aspect-[16/9.4] sm:aspect-[16/7.2] lg:aspect-[16/6.2]"
+          onTouchStart={(e) => (startX.current = e.touches[0].clientX)}
+          onTouchEnd={(e) => {
+            const moved = e.changedTouches[0].clientX - startX.current;
+            if (Math.abs(moved) > 45) go(moved < 0 ? 1 : -1);
+          }}
         >
-          <button
-            onClick={prevSlide}
-            className="absolute left-0 top-1/2 z-10 hidden -translate-y-1/2 rounded-full bg-white p-2 shadow-md text-brand-navy hover:bg-slate-50 lg:block"
-            aria-label="Previous"
-          >
-            &#10094;
-          </button>
-
-          <div className="card-modern mx-auto max-w-2xl overflow-hidden">
-            <img
-              src={certificates[currentIndex]}
-              alt={`Certificate ${currentIndex + 1}`}
-              className="h-56 w-full object-cover sm:h-80 transition-opacity duration-500"
-            />
-          </div>
-
-          <button
-            onClick={nextSlide}
-            className="absolute right-0 top-1/2 z-10 hidden -translate-y-1/2 rounded-full bg-white p-2 shadow-md text-brand-navy hover:bg-slate-50 lg:block"
-            aria-label="Next"
-          >
-            &#10095;
-          </button>
+          {certificates.map((c, i) => {
+            let offset = (i - current + N) % N;
+            if (offset > N / 2) offset -= N;
+            const front = offset === 0;
+            const picture = (
+              <Image src={c.src} alt={front ? `Certificate: ${c.title}` : ""} width={1400} height={792} sizes="(max-width: 640px) 78vw, 620px" className="aspect-[1.767] w-full rounded-xl bg-white object-contain shadow-2xl" />
+            );
+            return front ? (
+              <a key={c.src} href={c.src} target="_blank" rel="noopener noreferrer" className="fan-card" style={pose(offset)}>
+                {picture}
+              </a>
+            ) : (
+              <button key={c.src} type="button" tabIndex={-1} aria-hidden onClick={() => setCurrent(i)} className="fan-card" style={pose(offset)}>
+                {picture}
+              </button>
+            );
+          })}
         </div>
 
-        <div className="mt-4 flex justify-center gap-2">
-          {certificates.map((_, index) => (
-            <button
-              key={index}
-              onClick={() => setCurrentIndex(index)}
-              aria-label={`Go to certificate ${index + 1}`}
-              className={`h-2 rounded-full transition-all ${
-                index === currentIndex ? "w-6 bg-rose-500" : "w-2 bg-slate-300"
-              }`}
-            />
-          ))}
+        <div className="mt-6 flex items-center justify-center gap-4">
+          <button type="button" onClick={() => go(-1)} aria-label="Previous certificate" className="btn-line !h-12 !w-12 !px-0">
+            <FaChevronLeft aria-hidden size={14} />
+          </button>
+          <p aria-live="polite" className="min-w-0 flex-1 text-center font-medium sm:max-w-sm">
+            {certificates[current].title}
+            <span className="block text-sm text-soft">
+              {current + 1} of {N}
+            </span>
+          </p>
+          <button type="button" onClick={() => go(1)} aria-label="Next certificate" className="btn-line !h-12 !w-12 !px-0">
+            <FaChevronRight aria-hidden size={14} />
+          </button>
         </div>
       </div>
     </section>
