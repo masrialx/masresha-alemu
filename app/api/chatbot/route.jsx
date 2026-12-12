@@ -15,8 +15,8 @@ import { getFallbackReply } from "./quickReplies";
 import { knowledgeBase, SYSTEM_INSTRUCTION } from "./knowledgeBase";
 import { formatBotReply } from "./formatMessage";
 
-const DEFAULT_GEMINI_MODEL = "gemini-3-flash-preview";
-const FALLBACK_MODEL = "gemini-2.5-flash";
+const DEFAULT_GEMINI_MODEL = "gemini-3.5-flash";
+const FALLBACK_MODEL = "gemini-3.5-flash-lite";
 
 const OFF_TOPIC_REPLY =
   "I'm here to help with Masresha's professional background — experience, skills, projects, or contact. What would you like to know?";
@@ -116,7 +116,7 @@ async function callGeminiOnce(model, userMessage, validHistory) {
 }
 
 async function callGeminiRest(modelId, userMessage, validHistory) {
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${modelId}:generateContent?key=${process.env.GEMINI_API_KEY}`;
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${modelId}:generateContent`;
 
   const contents = [
     ...buildGeminiHistory(validHistory),
@@ -125,7 +125,7 @@ async function callGeminiRest(modelId, userMessage, validHistory) {
 
   const res = await fetch(url, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY },
     body: JSON.stringify({
       systemInstruction: {
         parts: [
@@ -144,7 +144,10 @@ async function callGeminiRest(modelId, userMessage, validHistory) {
 
   if (!res.ok) {
     const errBody = await res.text();
-    throw new Error(`Gemini REST ${res.status}: ${errBody.slice(0, 120)}`);
+    const error = new Error(`Gemini REST ${res.status}: ${errBody.slice(0, 120)}`);
+    // Daily limit, closed model or refused key: asking the same model again cannot help.
+    error.final = res.status >= 400 && res.status < 500;
+    throw error;
   }
 
   const data = await res.json();
@@ -163,6 +166,7 @@ async function callGemini(modelId, userMessage, validHistory) {
     const text = await callGeminiRest(modelId, userMessage, validHistory);
     if (text) return text;
   } catch (restErr) {
+    if (restErr?.final) throw restErr;
     console.warn("Gemini REST failed, trying SDK:", restErr?.message);
   }
 
@@ -280,7 +284,12 @@ export async function POST(req) {
     let text = "";
 
     try {
-      text = await callGemini(modelId, trimmedMessage, validHistory);
+      try {
+        text = await callGemini(modelId, trimmedMessage, validHistory);
+      } catch (modelError) {
+        if (modelId === fallbackModelId) throw modelError;
+        console.warn("Main model failed, trying the backup:", modelError?.message);
+      }
       if (!text && modelId !== fallbackModelId) {
         text = await callGemini(fallbackModelId, trimmedMessage, validHistory);
       }
