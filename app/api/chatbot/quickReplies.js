@@ -4,5 +4,5 @@ export function normalizeTypos(text) {
 }
 
 export function getFallbackReply() {
-  return "I'm having trouble connecting to my AI service right now. Please try again in a few seconds — I'm ready to answer naturally about Masresha's experience, skills, or contact info.";
+  return "I'm having trouble connecting to my AI service right now. Please try again in a few seconds. I'm ready to answer naturally about Masresha's experience, skills, or contact info.";
 }

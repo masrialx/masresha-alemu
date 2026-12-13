@@ -15,11 +15,14 @@ import { getFallbackReply } from "./quickReplies";
 import { knowledgeBase, SYSTEM_INSTRUCTION } from "./knowledgeBase";
 import { formatBotReply } from "./formatMessage";
 
-const DEFAULT_GEMINI_MODEL = "gemini-3.5-flash";
-const FALLBACK_MODEL = "gemini-3.5-flash-lite";
+const DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite";
+const FALLBACK_MODEL = "gemini-3.5-flash";
+
+// Netlify stops a request at 30 seconds, so a slow model must leave time for the backup.
+const MODEL_TIMEOUT_MS = 12_000;
 
 const OFF_TOPIC_REPLY =
-  "I'm here to help with Masresha's professional background — experience, skills, projects, or contact. What would you like to know?";
+  "I'm here to help with Masresha's professional background: experience, skills, projects, or contact. What would you like to know?";
 
 const RATE_LIMIT_REPLY =
   "You're sending messages too quickly. Please wait a moment and try again.";
@@ -126,6 +129,7 @@ async function callGeminiRest(modelId, userMessage, validHistory) {
   const res = await fetch(url, {
     method: "POST",
     headers: { "Content-Type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY },
+    signal: AbortSignal.timeout(MODEL_TIMEOUT_MS),
     body: JSON.stringify({
       systemInstruction: {
         parts: [
@@ -166,7 +170,7 @@ async function callGemini(modelId, userMessage, validHistory) {
     const text = await callGeminiRest(modelId, userMessage, validHistory);
     if (text) return text;
   } catch (restErr) {
-    if (restErr?.final) throw restErr;
+    if (restErr?.final || restErr?.name === "TimeoutError") throw restErr;
     console.warn("Gemini REST failed, trying SDK:", restErr?.message);
   }
 

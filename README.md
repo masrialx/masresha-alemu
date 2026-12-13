@@ -81,8 +81,8 @@ The website includes an AI-powered chatbot that simulates conversations about yo
 **Configuration**: Add to `.env` (see `.env.example`):
 
 - `GEMINI_API_KEY` — from [Google AI Studio](https://aistudio.google.com/apikey)
-- `GEMINI_MODEL` — main model, defaults to `gemini-3.5-flash`
-- `GEMINI_FALLBACK_MODEL` — used when the main model fails or reaches its limit, defaults to `gemini-3.5-flash-lite`
+- `GEMINI_MODEL` — main model, defaults to `gemini-3.5-flash-lite`
+- `GEMINI_FALLBACK_MODEL` — used when the main model fails or reaches its limit, defaults to `gemini-3.5-flash`
 
 ## Technologies Used
 
@@ -99,8 +99,8 @@ Create a `.env.local` file in the root directory:
 
 ```env
 GEMINI_API_KEY=your_gemini_api_key_here
-GEMINI_MODEL=gemini-3.5-flash
-GEMINI_FALLBACK_MODEL=gemini-3.5-flash-lite
+GEMINI_MODEL=gemini-3.5-flash-lite
+GEMINI_FALLBACK_MODEL=gemini-3.5-flash
 ```
 
 ## Customization

@@ -21,6 +21,9 @@ export function formatBotReply(text) {
   out = out.replace(/(?<=\s)\*(?=\s)/g, "");
   out = out.replace(/^\*\s*/gm, "• ");
 
+  // No long dashes: "2021–2026" reads "2021 to 2026", a dash between words becomes a comma
+  out = out.replace(/(\d{4}) ?[–—] ?(?=[A-Z\d])/g, "$1 to ").replace(/ *[–—] */g, ", ");
+
   // Clean up extra spaces
   out = out.replace(/\n{3,}/g, "\n\n").trim();
 

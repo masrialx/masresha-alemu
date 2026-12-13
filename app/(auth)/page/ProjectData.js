@@ -3,7 +3,7 @@ const updatedProjectsData = [
     projectType: "Professional Experience",
     projects: [
       {
-        projectName: "Co-founder — Ethio Solution AI",
+        projectName: "Co-founder | Ethio Solution AI",
         aboutProject:
           "Co-founded a remote team in Ethiopia that builds AI products and custom AI systems for organisations. Three of our products in beta are Ethio Agent, TradeMind AI and DoctorMind AI.",
         sourceCode: "",
@@ -18,7 +18,7 @@ const updatedProjectsData = [
         type: "Co-founder",
       },
       {
-        projectName: "AI Engineer & Backend Developer — Agents4Hire",
+        projectName: "AI Engineer & Backend Developer | Agents4Hire",
         aboutProject:
           "Built AI backends, agents and automation pipelines for production use. Worked on AlphaMail AI, which automates business email with intelligent agents and queue processing, and on GenAI, a multi-model platform for text, code, image, music and video.",
         sourceCode: "",
@@ -28,12 +28,12 @@ const updatedProjectsData = [
           documentation: "",
           img: "/ag.png",
         },
-        time: "Jan 2025 – May 2026",
+        time: "Jan 2025 to May 2026",
         location: "Remote, USA",
         type: "Full-time · Remote",
       },
       {
-        projectName: "Full Stack & AI/ML Developer — AISyncso CRM SaaS",
+        projectName: "Full Stack & AI/ML Developer | AISyncso CRM SaaS",
         aboutProject:
           "Developed an AI-powered CRM with voice, WhatsApp and website chat agents that handle customer conversations, scheduling, orders and support. Built embeddable chatbots with API authentication and integrated HubSpot and Odoo.",
         sourceCode: "",
@@ -43,12 +43,12 @@ const updatedProjectsData = [
           documentation: "",
           img: "/aisyncso.png",
         },
-        time: "Jan 2026 – May 2026",
+        time: "Jan 2026 to May 2026",
         location: "Remote, Qatar",
         type: "Full-time · Remote",
       },
       {
-        projectName: "Full Stack & AI/ML Developer — Sapien AI",
+        projectName: "Full Stack & AI/ML Developer | Sapien AI",
         aboutProject:
           "Contributed to an AI interview platform for video, voice and chat interviews. Built automated candidate scoring and feedback, integrated machine learning models and developed the front end.",
         sourceCode: "",
@@ -58,12 +58,12 @@ const updatedProjectsData = [
           documentation: "",
           img: "/sp.png",
         },
-        time: "Feb 2025 – Jan 2026",
+        time: "Feb 2025 to Jan 2026",
         location: "Remote, Kenya",
         type: "Full-time · Remote",
       },
       {
-        projectName: "Full Stack Developer — NileSync",
+        projectName: "Full Stack Developer | NileSync",
         aboutProject:
           "Built full-stack features for Kelem Quiz, a school management system that covers students, parents, exams, grading and academic reports, with a distributed agile team.",
         sourceCode: "",
@@ -73,12 +73,12 @@ const updatedProjectsData = [
           documentation: "",
           img: "/nc.png",
         },
-        time: "Feb 2025 – Apr 2026",
+        time: "Feb 2025 to Apr 2026",
         location: "Remote",
         type: "Full-time · Remote",
       },
       {
-        projectName: "AI Model Trainer & Code Evaluation — Revelo",
+        projectName: "AI Model Trainer & Code Evaluation | Revelo",
         aboutProject:
           "Evaluate and improve AI models that write code. The work covers code review, refactoring, bug fixing, structured outputs and function calling.",
         sourceCode: "",
@@ -88,12 +88,12 @@ const updatedProjectsData = [
           documentation: "",
           img: "/generative.png",
         },
-        time: "Jan 2026 – Present",
+        time: "Jan 2026 to Present",
         location: "Freelance · Remote",
         type: "Freelance · Remote",
       },
       {
-        projectName: "AI Data Specialist — Meta AI (via RWS)",
+        projectName: "AI Data Specialist | Meta AI (via RWS)",
         aboutProject:
           "Annotated and validated Amharic text for optical character recognition. Completed linguistic corrections and quality checks on more than 1,500 tasks, following the project's security standards.",
         sourceCode: "",
@@ -108,7 +108,7 @@ const updatedProjectsData = [
         type: "Contract · Remote",
       },
       {
-        projectName: "Harvard Health Innovation Hackathon (HSIL) — Ethiopia #1 Winner",
+        projectName: "Harvard Health Innovation Hackathon (HSIL) | Ethiopia #1 Winner",
         aboutProject:
           "Our team, Empowered Care, built an AI health system for early disease prevention and virus detection. We won first place in Ethiopia, reached the Top 100 in Bootcamp I, and earned a place in the Global Top 50 of the Harvard T.H. Chan School of Public Health Venture Building Program 2026.",
         sourceCode: "",

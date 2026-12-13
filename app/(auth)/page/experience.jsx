@@ -22,7 +22,7 @@ export default function Experience() {
 
         <ol className="mt-12 border-t border-line">
           {jobs.map((job) => {
-            const [role, company] = job.projectName.split(" — ");
+            const [role, company] = job.projectName.split(" | ");
             return (
               <li key={job.projectName} className="grid grid-cols-[3.5rem_minmax(0,1fr)] gap-x-4 gap-y-3 border-b border-line py-8 md:grid-cols-[4.5rem_minmax(0,1fr)_11rem] md:gap-x-8 md:gap-y-0">
                 <div className="flex h-14 w-14 items-center justify-center overflow-hidden rounded-lg border border-line bg-white p-1.5 md:row-span-2 md:h-[4.5rem] md:w-[4.5rem] md:p-2">
